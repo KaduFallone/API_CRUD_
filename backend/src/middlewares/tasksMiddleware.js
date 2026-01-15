@@ -26,6 +26,7 @@ const validateFieldStatus = (request, response, next) => {
     next();
 };
 
+
 module.exports ={
     validateFieldTitle,
     validateFieldStatus

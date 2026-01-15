@@ -14,4 +14,6 @@ router.delete('/tasks/:id', tasksController.deleteTask);
 
 router.put('/tasks/:id', tasksMiddleware.validateFieldTitle, tasksMiddleware.validateFieldStatus, tasksController.updateTask);
 
+router.get('/tasks/:id', tasksController.getONE);
+
 module.exports = router;

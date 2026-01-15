@@ -33,11 +33,20 @@ const updateTasks = async (id, task) =>{
     const updatedTask = await connection.execute(query, [title, status, id]);
 };
 
+const getONE = async (id) => {
+    const query = 'SELECT * FROM tasks WHERE id = ?';
+
+    const [tasks] = await connection.execute(query, [id]);
+
+    return tasks;
+};
+
 
 module.exports = {
     getALL,
     createTask,
     deleteTask,
-    updateTasks
+    updateTasks,
+    getONE
     
 };

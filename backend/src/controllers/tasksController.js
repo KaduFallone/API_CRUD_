@@ -30,9 +30,18 @@ const updateTask = async(request, response) =>{
     return response.status(204).json();
 };
 
+const getONE = async (request, response, ) =>{
+    const {id} = request.params;
+
+    const tasks = await tasksModel.getONE(id);
+    
+    return response.status(200).json(tasks);
+};
+
 module.exports = {
     getALL,
     createTask,
     deleteTask,
-    updateTask
+    updateTask,
+    getONE
 };
